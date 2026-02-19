@@ -1,0 +1,49 @@
+Inference-Optimization-Engineer-LLM-And-Runtime TUTORIALS ONLINE
+To become an Inference Optimization Engineer, you must master the intersection of Deep Learning and Systems Programming. Below are the top online tutorials and resources categorized by learning depth and platform. 
+1. Comprehensive Professional Courses
+Udacity: Advanced LLM Inference Optimization Techniques
+A specialized program covering quantization, speculative decoding, and model parallelism. It includes a hands-on project for accelerating news headline generation.
+DeepLearning.AI: Efficiently Serving LLMs
+Focuses on the LoRAX framework and techniques for serving multiple fine-tuned models simultaneously with low overhead. 
+Udacity
+Udacity
+ +4
+2. Runtime & Framework Specific Tutorials
+NVIDIA: Mastering LLM Techniques: Inference Optimization
+The industry-standard guide for using TensorRT-LLM, Triton Inference Server, and FlashAttention to saturate GPU throughput.
+BentoML: LLM Inference Handbook
+A practical guide to continuous batching, PagedAttention, and KV cache utilization for production deployments.
+Anyscale/Ray: Optimizing LLM Performance with Ray Serve
+Detailed tutorials on autoscaling and managing distributed inference for large-scale enterprise AI. 
+NVIDIA Developer
+NVIDIA Developer
+ +5
+3. Deep Dives & Advanced Engineering
+C++ Inference Engine Build: Building LLM Inference Engines with C++23
+A high-level technical guide for engineers who want to implement AVX-512 intrinsics, custom arena allocators, and Vulkan/Metal compute shaders from scratch.
+Redwerk's Step-by-Step Guide: Modernizing LLM Inference
+A workflow-oriented tutorial covering profiling, 8-bit quantization, and SLO-aware schedulers. 
+Redwerk
+Redwerk
+ +1
+4. Key Performance Concepts to Master
+To succeed in this role, prioritize tutorials that explain these core metrics and techniques:
+Quantization: Reducing precision (e.g., FP16 to INT4) to save memory.
+Speculative Decoding: Using a smaller "draft" model to speed up a larger "target" model.
+Batching Strategies: Transitioning from static to continuous (in-flight) batching to maximize GPU utilization.
+Memory Management: Implementing PagedAttention to eliminate KV cache fragmentation. 
+Databricks
+Databricks
+ +5
+Would you like a list of open-source repositories to study the actual code implementations of these runtimes?
+
+
+
+*********************************
+https://www.deeplearning.ai/short-courses/efficiently-serving-llms/
+https://www.udacity.com/course/llm-inference-optimization--cd14455
+https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/
+https://bentoml.com/llm/inference-optimization
+https://docs.anyscale.com/llm/serving/performance-optimization
+https://redwerk.com/blog/llm-inference-optimization-techniques/
+**************************
