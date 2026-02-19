@@ -1,0 +1,68 @@
+Inference-Optimization
+*******************************
+BASIC PROJECT WITH CODE
+Here is a foundational project to get you started with LLM Inference Optimization. This project demonstrates Dynamic Quantization—one of the most effective ways to reduce model size and increase speed for CPU-based inference. 
+Project: Quantizing GPT-2 for Fast CPU Inference 
+This project uses Hugging Face Transformers and PyTorch to convert a standard FP32 model into a quantized INT8 version, measuring the performance gain in tokens per second. 
+YouTube
+YouTube
+ +1
+1. Prerequisites
+Install the necessary libraries: 
+bash
+pip install torch transformers
+Use code with caution.
+
+2. Implementation Code
+python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import time
+
+# 1. Load Model and Tokenizer
+model_name = "gpt2" # Using a small model for demonstration
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model_fp32 = AutoModelForCausalLM.from_pretrained(model_name)
+
+# 2. Apply Dynamic Quantization (INT8)
+# This reduces the size of the weights from 32-bit floats to 8-bit integers
+model_int8 = torch.quantization.quantize_dynamic(
+    model_fp32, {torch.nn.Linear}, dtype=torch.qint8
+)
+
+def benchmark(model, text, label):
+    inputs = tokenizer(text, return_tensors="pt")
+    start_time = time.time()
+    
+    # Generate 50 new tokens
+    with torch.no_grad():
+        output = model.generate(**inputs, max_new_tokens=50, do_sample=False)
+    
+    end_time = time.time()
+    duration = end_time - start_time
+    tokens_generated = len(output[0]) - len(inputs['input_ids'][0])
+    
+    print(f"--- {label} ---")
+    print(f"Time: {duration:.2f}s")
+    print(f"Throughput: {tokens_generated / duration:.2f} tokens/sec")
+    print(f"Model Size: {sum(p.numel() for p in model.parameters()) / 1e6:.1f}M parameters\n")
+
+# 3. Run Benchmark
+prompt = "The future of AI inference optimization is"
+benchmark(model_fp32, prompt, "Baseline (FP32)")
+benchmark(model_int8, prompt, "Optimized (INT8)")
+
+
+What You Just Built
+Precision Reduction: You mapped 32-bit floating-point weights to 8-bit integers, which typically reduces model memory usage by ~4x.
+Latency Improvement: By using quantize_dynamic, the CPU performs integer math instead of floating-point math for the Linear layers, which is significantly faster on most modern processors.
+Performance Tracking: You implemented a basic Throughput (Tokens/Sec) metric, which is the industry standard for evaluating inference efficiency. 
+
+Advanced Next Steps
+KV Caching: Explore how to implement KV Cache to avoid recomputing hidden states for previous tokens during generation.
+FlashAttention-2: If you have a GPU, try integrating FlashAttention to reduce memory overhead from 
+ to 
+.
+Specialized Libraries: Experiment with vLLM or NVIDIA TensorRT-LLM for production-grade throughput. 
+
+Would you like to see a version of this code that uses 4-bit quantization (BitsAndBytes) for running much larger models on a consumer GPU? 
